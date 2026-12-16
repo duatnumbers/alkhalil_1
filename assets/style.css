@@ -225,3 +225,7 @@ img,svg,video,table,pre{max-width:100%}
 .media.doc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .media.doc .docname{font-weight:600}
 .media.doc .docsize{color:var(--muted);font-size:13px}
+
+.abody .dup{display:none}
+.brand .bshort{display:none}
+@media(max-width:720px){.brand .bname{display:none}.brand .bshort{display:inline}}
