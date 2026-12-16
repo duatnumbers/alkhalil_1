@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تصميم دعوي — فهرس قناة د. أحمد الخليل</title>
+<meta name="theme-color" content="#0f5c4d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/fonts.css?v=v1">
+<link rel="stylesheet" href="assets/style.css?v=v1">
+<style>
+body{background:var(--bg)}
+.dz{max-width:1180px;margin:0 auto;padding:14px 12px 40px}
+.dz h1{font-size:20px;color:var(--brand);margin:6px 0 12px}
+.dzgrid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.dzgrid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.panel label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.panel select,.panel input[type=number],.panel input[type=text]{width:100%;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:0 8px}
+.panel input[type=color]{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:2px}
+.panel input[type=range]{width:100%;accent-color:var(--brand)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.bgchip{width:52px;height:38px;border-radius:8px;border:2px solid transparent;background-size:cover;background-position:center;cursor:pointer}
+.bgchip.sel{border-color:var(--brand)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.actions .iconbtn{background:var(--brand);color:#fff;border-color:var(--brand)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--shadow);text-align:center}
+#cv{max-width:100%;height:auto;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.7}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="index.html"><span><span class="bname">فهرس قناة د. أحمد الخليل</span><span class="bshort">فهرس الخليل</span><small>تصميم دعوي</small></span></a>
+  <div class="spacer"></div>
+  <a class="iconbtn" href="javascript:history.back()">رجوع للمنشور</a>
+  <button class="iconbtn" id="btnTheme" type="button" title="الوضع المظلم" onclick="toggleTheme()">◐</button>
+</div></header>
+<main class="dz">
+  <h1>تصميم دعوي من نص المنشور</h1>
+  <div class="dzgrid">
+    <div class="panel">
+      <label>الخط</label>
+      <select id="font"></select>
+      <div class="row2">
+        <div><label>حجم الخط</label><input id="size" type="range" min="28" max="96" value="52"></div>
+        <div><label>المقاس</label><select id="shape"><option value="auto">تلقائي</option><option value="portrait">طولي</option><option value="landscape">عرضي</option><option value="square">مربع</option></select></div>
+      </div>
+      <div class="row2">
+        <div><label>لون النص</label><input id="fg" type="color" value="#ffffff"></div>
+        <div><label>لون الخلفية</label><input id="bgc" type="color" value="#0f5c4d"></div>
+      </div>
+      <label>قوة ظل النص</label><input id="shadow" type="range" min="0" max="100" value="55">
+      <label>سماكة البرواز</label><input id="frame" type="range" min="0" max="100" value="35">
+      <label>خلفية طبيعية (Pexels — طبيعة فقط)</label>
+      <div class="chips" id="bgs"></div>
+      <div class="hint">الصور كلها طبيعة: سماء وغيوم وجبال وبحر وصحراء ونبات — بدون أي كائن فيه روح وبدون أي رموز.</div>
+      <div class="actions">
+        <button class="iconbtn" id="dl" type="button">تحميل الصورة</button>
+        <button class="iconbtn" id="sh" type="button">مشاركة</button>
+        <button class="iconbtn" id="reset" type="button" style="background:var(--card);color:var(--ink);border-color:var(--line)">تصفير</button>
+      </div>
+    </div>
+    <div class="stage"><canvas id="cv" width="1080" height="1350"></canvas>
+      <div class="hint" id="status"></div>
+    </div>
+  </div>
+</main>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js?v=v1" defer></script>
+<script>
+const FONTS=['Noto Naskh Arabic','Noto Kufi Arabic','Amiri','Cairo','Tajawal','Almarai','Scheherazade New','Lateef','Aref Ruqaa','Reem Kufi','El Messiri','Changa','Harmattan','Mada','Markazi Text','Alexandria','Readex Pro','IBM Plex Sans Arabic','Noto Nastaliq Urdu','Rubik','Baloo Bhaijaan 2','Kufam'];
+const BGS=['desert-1','desert-2','desert-3','desert-4','forest-1','forest-2','forest-3','forest-4','mountains-1','mountains-2','mountains-3','mountains-4','mountains-5','sea-1','sea-2','sea-3','sea-4','sky-1','sky-2','sky-3','sky-4'];
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let title='',body='',bgImg=null,bgName='';
+const $=s=>document.querySelector(s);
+function toast2(m){const t=document.querySelector('.toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800);}
+function initFonts(){const s=$('#font');s.innerHTML=FONTS.map(f=>`<option value="${f}">${f}</option>`).join('');s.value='Noto Naskh Arabic';s.onchange=draw;}
+function initBgs(){
+  const box=$('#bgs');
+  const none=document.createElement('button');none.className='bgchip sel';none.title='بدون صورة';none.style.background='linear-gradient(135deg,#0f5c4d,#14795f)';
+  none.onclick=()=>{bgImg=null;bgName='';document.querySelectorAll('.bgchip').forEach(c=>c.classList.remove('sel'));none.classList.add('sel');draw();};
+  box.appendChild(none);
+  BGS.forEach(n=>{
+    const b=document.createElement('button');b.className='bgchip';b.title=n;b.style.backgroundImage=`url(designs/${n}.jpg)`;
+    b.onclick=()=>{const im=new Image();im.onload=()=>{bgImg=im;bgName=n;document.querySelectorAll('.bgchip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');draw();};im.src=`designs/${n}.jpg`;};
+    box.appendChild(b);
+  });
+}
+function wrap(text,maxW){
+  const words=text.split(/\s+/).filter(Boolean);const lines=[];let line='';
+  for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;}
+  if(line)lines.push(line);return lines;
+}
+function draw(){
+  const shape=$('#shape').value, size=+$('#size').value, fg=$('#fg').value, bg=$('#bgc').value;
+  const shadow=+$('#shadow').value, frame=+$('#frame').value;
+  const font=$('#font').value;
+  let W=1080,H=1350;
+  const total=(title+' '+body).trim();
+  if(shape==='landscape'){W=1350;H=1080;}
+  else if(shape==='square'){W=H=1080;}
+  else if(shape==='auto'){ if(total.length<120){W=1080;H=1350;} else if(total.length<260){W=1080;H=1080;} else {W=1350;H=1080;} }
+  cv.width=W;cv.height=H;
+  ctx.clearRect(0,0,W,H);
+  if(bgImg){
+    const r=Math.max(W/bgImg.width,H/bgImg.height),w=bgImg.width*r,h=bgImg.height*r;
+    ctx.drawImage(bgImg,(W-w)/2,(H-h)/2,w,h);
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.5,'rgba(0,0,0,.35)');g.addColorStop(1,'rgba(0,0,0,.6)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  } else {
+    const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,bg);g.addColorStop(1,shade(bg,-28));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
+  const pad=Math.round(W*0.09);
+  if(frame>0){
+    ctx.strokeStyle='rgba(255,255,255,'+(0.25+frame/140)+')';ctx.lineWidth=Math.max(2,frame/12);
+    ctx.strokeRect(pad*0.45,pad*0.45,W-pad*0.9,H-pad*0.9);
+    ctx.strokeStyle='rgba(255,255,255,'+(0.12+frame/300)+')';ctx.lineWidth=Math.max(1,frame/30);
+    ctx.strokeRect(pad*0.55,pad*0.55,W-pad*1.1,H-pad*1.1);
+  }
+  const maxW=W-pad*2;
+  let fs=Math.round(size*(W/1080));
+  ctx.font=fs+'px "'+font+'", serif';
+  let lines=wrap(body||title,maxW);
+  const maxLines=Math.floor((H-pad*2)/(fs*1.65));
+  while(lines.length>maxLines && fs>22){fs-=2;ctx.font=fs+'px "'+font+'", serif';lines=wrap(body||title,maxW);}
+  const lh=fs*1.65;
+  let y=H/2-((lines.length-1)*lh)/2;
+  if(title && body && title!==body){
+    ctx.font=Math.round(fs*0.72)+'px "'+font+'", serif';
+    const tl=wrap(title,maxW)[0];
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle=fg;ctx.globalAlpha=.92;
+    shadowText(0,shadow);ctx.fillText(tl,W/2,y-lh*1.25);ctx.globalAlpha=1;
+    ctx.font=fs+'px "'+font+'", serif';
+  }
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=fg;shadowText(shadow,shadow);
+  lines.forEach((l,i)=>ctx.fillText(l,W/2,y+i*lh));
+  ctx.shadowColor='transparent';ctx.shadowBlur=0;
+  $('#status').textContent=W+'×'+H+' بكسل';
+}
+function shadowText(v){
+  const s=+$('#shadow').value;ctx.shadowColor='rgba(0,0,0,'+(0.35+s/130)+')';ctx.shadowBlur=s*0.35;ctx.shadowOffsetX=0;ctx.shadowOffsetY=s*0.06;
+}
+function shade(hex,amt){
+  const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;
+  r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));
+  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
+async function load(){
+  const id=new URLSearchParams(location.search).get('id');
+  if(!id){title='تصميم دعوي';body='اختر منشورًا من الموقع لتصميم صورة من نصه.';return;}
+  try{
+    const r=await fetch('posts/'+id+'.html');const t=await r.text();
+    const doc=new DOMParser().parseFromString(t,'text/html');
+    title=(doc.querySelector('article h1')||{}).textContent||'';
+    const blk=[...doc.querySelectorAll('.abody p, .abody h3')].map(e=>e.textContent.trim()).filter(Boolean);
+    body=blk.join('\n');
+  }catch(e){body='تعذر تحميل نص المنشور.';}
+}
+document.addEventListener('DOMContentLoaded',async()=>{
+  initFonts();initBgs();
+  ['size','shape','fg','bgc','shadow','frame'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('input',draw);el.addEventListener('change',draw);});
+  $('#dl').onclick=()=>{const a=document.createElement('a');a.download='تصميم-دعوي-'+(new URLSearchParams(location.search).get('id')||'')+'.png';a.href=cv.toDataURL('image/png');a.click();toast2('تم تحميل الصورة');};
+  $('#sh').onclick=async()=>{
+    try{
+      const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+      const file=new File([blob],'تصميم-دعوي.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'تصميم دعوي'});return;}
+      const a=document.createElement('a');a.download='تصميم-دعوي.png';a.href=URL.createObjectURL(blob);a.click();toast2('المشاركة غير مدعومة هنا — تم تحميل الصورة');
+    }catch(e){toast2('تعذرت المشاركة — جرّب التحميل');}
+  };
+  $('#reset').onclick=()=>{$('#size').value=52;$('#shape').value='auto';$('#fg').value='#ffffff';$('#bgc').value='#0f5c4d';$('#shadow').value=55;$('#frame').value=35;bgImg=null;document.querySelectorAll('.bgchip').forEach((c,i)=>c.classList.toggle('sel',i===0));draw();};
+  await load();
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(()=>draw());}
+  draw();
+});
+</script>
+</body></html>
