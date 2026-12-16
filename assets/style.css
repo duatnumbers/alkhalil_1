@@ -226,6 +226,11 @@ img,svg,video,table,pre{max-width:100%}
 .media.doc .docname{font-weight:600}
 .media.doc .docsize{color:var(--muted);font-size:13px}
 
+@media(max-width:720px){
+  .toolbar{flex-wrap:wrap;overflow:visible;gap:6px;top:52px}
+  .toolbar .iconbtn{flex:1 1 auto;min-width:40px}
+  .toolbar .sep{display:none}
+}
 .abody .dup{display:none}
 .brand .bshort{display:none}
 @media(max-width:720px){.brand .bname{display:none}.brand .bshort{display:inline}}
