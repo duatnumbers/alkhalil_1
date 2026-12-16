@@ -32,6 +32,18 @@
       var p=posts[m[1]];
       if(p && (p.hidden||p.deleted)){ var li=a.closest('li'); if(li) li.remove(); }
     });
+    // section / topic page heading + title
+    var sfx=(document.title.split(' — ').pop())||'';
+    var sid=document.body.getAttribute('data-sid');
+    if(sid && secs[sid] && secs[sid].name){
+      var sh=document.querySelector('main h1'); if(sh) sh.textContent=secs[sid].name;
+      document.title=secs[sid].name+(sfx?' — '+sfx:'');
+    }
+    var tid=document.body.getAttribute('data-tid');
+    if(tid && tops[tid] && tops[tid].name){
+      var th=document.querySelector('main h1'); if(th) th.textContent=tops[tid].name;
+      document.title=tops[tid].name+(sfx?' — '+sfx:'');
+    }
     // single post page
     var id=document.body.getAttribute('data-id');
     if(id){
