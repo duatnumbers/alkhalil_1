@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم — فهرس قناة د. أحمد الخليل</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/fonts.css?v=v3">
+<link rel="stylesheet" href="assets/style.css?v=v3">
+<style>
+body{background:var(--bg)}
+.wrap2{max-width:1100px;margin:0 auto;padding:16px}
+.card2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+h1{font-size:20px;color:var(--brand);margin:0 0 12px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=password],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;padding:8px}
+textarea{min-height:260px;line-height:1.9}
+.btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.danger{background:#a33;border-color:#a33}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
+.tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.list{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.row{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.row:hover{background:var(--bg)}
+.row .id{color:var(--gold);font-size:12px;min-width:46px}
+.row .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-size:11px;background:var(--ayah-bg);color:var(--brand);border-radius:999px;padding:2px 8px}
+.hide{display:none!important}
+.msg{font-size:13px;margin-top:8px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap2">
+  <h1>لوحة تحكم فهرس قناة د. أحمد الخليل</h1>
+
+  <div id="loginBox" class="card2">
+    <label>كلمة السر</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <div style="margin-top:12px"><button class="btn" id="btnLogin">دخول</button></div>
+    <div class="msg" id="loginMsg"></div>
+  </div>
+
+  <div id="panel" class="hide">
+    <div class="tabs">
+      <div class="tab on" data-tab="posts">المنشورات</div>
+      <div class="tab" data-tab="sections">الأقسام</div>
+      <div class="tab" data-tab="topics">المواضيع</div>
+      <div class="tab" data-tab="tools">إعداد</div>
+      <div style="flex:1"></div>
+      <button class="btn ghost" id="btnOut">خروج</button>
+    </div>
+
+    <div id="tab-posts">
+      <div class="card2">
+        <div class="grid2">
+          <div><label>بحث</label><input id="q" type="text" placeholder="كلمة في العنوان أو النص"></div>
+          <div><label>&nbsp;</label><button class="btn" id="btnSearch">بحث</button> <button class="btn ghost" id="btnNew">منشور جديد</button></div>
+        </div>
+        <div class="list" id="list"></div>
+        <div class="msg" id="listInfo"></div>
+      </div>
+      <div class="card2 hide" id="editor">
+        <div class="grid2">
+          <div><label>العنوان</label><input id="eTitle" type="text"></div>
+          <div><label>الموضوع</label><select id="eTopic"></select></div>
+        </div>
+        <label>النص (HTML مسموح: b / i / a / br)</label>
+        <textarea id="eBody"></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <label style="margin:0"><input type="checkbox" id="eHidden"> إخفاء المنشور من الموقع</label>
+          <div style="flex:1"></div>
+          <button class="btn" id="btnSave">حفظ</button>
+          <button class="btn ghost" id="btnRevert">رجوع للأصل</button>
+          <button class="btn danger" id="btnDel">حذف</button>
+        </div>
+        <div class="msg" id="editMsg"></div>
+      </div>
+    </div>
+
+    <div id="tab-sections" class="hide">
+      <div class="card2">
+        <div class="list" id="secList"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <input id="secName" type="text" placeholder="اسم قسم جديد" style="max-width:260px">
+          <button class="btn" id="btnAddSec">إضافة قسم</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-topics" class="hide">
+      <div class="card2">
+        <div class="list" id="topList"></div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+          <input id="topName" type="text" placeholder="اسم موضوع جديد" style="max-width:240px">
+          <select id="topSec" style="max-width:240px"></select>
+          <button class="btn" id="btnAddTop">إضافة موضوع</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-tools" class="hide">
+      <div class="card2">
+        <p style="font-size:14px;line-height:1.9">زر «تهيئة قاعدة البيانات» ينسخ كل المنشورات من الملفات إلى قاعدة D1 (مرة واحدة، أو بعد أي إعادة بناء). لا يحذف أي تعديل موجود.</p>
+        <button class="btn" id="btnSeed">تهيئة قاعدة البيانات</button>
+        <div class="msg" id="seedMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const api=async(path,opt={})=>{
+  const r=await fetch(path,{credentials:'same-origin',headers:{'Content-Type':'application/json'},...opt});
+  if(r.status===401){ showLogin(); throw new Error('401'); }
+  return r.json();
+};
+let SECTIONS=[],TOPICS=[],cur=null,page=0;
+function showLogin(){ $('#panel').classList.add('hide'); $('#loginBox').classList.remove('hide'); }
+function showPanel(){ $('#loginBox').classList.add('hide'); $('#panel').classList.remove('hide'); loadMeta(); loadList(); }
+$('#btnLogin').onclick=async()=>{
+  const r=await api('api/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})}).catch(()=>({ok:false,error:'خطأ'}));
+  if(r.ok){ showPanel(); } else { $('#loginMsg').textContent=r.error||'تعذر الدخول'; }
+};
+$('#btnOut').onclick=async()=>{ await api('api/logout',{method:'POST'}); showLogin(); };
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  ['posts','sections','topics','tools'].forEach(n=>$('#tab-'+n).classList.toggle('hide',n!==t.dataset.tab));
+  if(t.dataset.tab==='sections') renderSections();
+  if(t.dataset.tab==='topics') renderTopics();
+});
+async function loadMeta(){
+  const [s,t]=await Promise.all([api('api/sections'),api('api/topics')]);
+  SECTIONS=s.rows||[]; TOPICS=t.rows||[];
+  const sel=$('#eTopic'); sel.innerHTML=TOPICS.map(x=>`<option value="${x.id}">${x.name} — ${(SECTIONS.find(s2=>s2.id===x.sid)||{}).name||''}</option>`).join('');
+  $('#topSec').innerHTML=SECTIONS.map(s2=>`<option value="${s2.id}">${s2.name}</option>`).join('');
+}
+async function loadList(){
+  $('#listInfo').textContent='جارٍ التحميل…';
+  const q=encodeURIComponent($('#q').value.trim());
+  const r=await api(`api/posts?q=${q}&page=${page}&per=60`);
+  $('#list').innerHTML=(r.rows||[]).map(p=>`<div class="row" data-id="${p.id}"><span class="id">${p.id}</span><span class="t">${p.title}</span>${p.hidden?'<span class="badge">مخفي</span>':''}${p.updated_at?'<span class="badge">معدّل</span>':''}</div>`).join('');
+  $('#listInfo').textContent=`${r.total} منشور — صفحة ${r.page+1}`;
+  $('#list').querySelectorAll('.row').forEach(el=>el.onclick=()=>openPost(+el.dataset.id));
+  $('#btnSearch').onclick=()=>{page=0;loadList();};
+  $('#q').onkeydown=e=>{ if(e.key==='Enter'){page=0;loadList();} };
+}
+async function openPost(id){
+  const r=await api('api/post?id='+id);
+  const p=r.row||{};
+  cur={id,title:p.title||'',body:p.body||'',tid:p.tid,sid:p.sid,hidden:p.hidden,orig_title:p.orig_title,orig_body:p.orig_body};
+  $('#eTitle').value=cur.title||'';
+  $('#eBody').value=cur.body||'';
+  $('#eHidden').checked=!!cur.hidden;
+  if(cur.tid) $('#eTopic').value=String(cur.tid);
+  $('#editor').classList.remove('hide');
+  $('#editMsg').textContent='';
+  $('#editor').scrollIntoView({behavior:'smooth'});
+}
+$('#btnNew').onclick=()=>{ cur={id:0,title:'',body:'',tid:+$('#eTopic').value||0,hidden:0}; $('#eTitle').value=''; $('#eBody').value=''; $('#eHidden').checked=false; $('#editor').classList.remove('hide'); };
+$('#btnSave').onclick=async()=>{
+  if(!cur) return;
+  const tid=+$('#eTopic').value;
+  const t=TOPICS.find(x=>x.id===tid)||{};
+  const payload={id:cur.id||undefined,title:$('#eTitle').value,body:$('#eBody').value,tid,sid:t.sid||0,hidden:$('#eHidden').checked?1:0};
+  const r=await api('api/posts',{method:cur.id?'PUT':'POST',body:JSON.stringify(payload)});
+  $('#editMsg').textContent=r.ok?'تم الحفظ':'تعذر الحفظ';
+  if(!cur.id && r.id) cur.id=r.id;
+  loadList();
+};
+$('#btnDel').onclick=async()=>{
+  if(!cur||!cur.id) return;
+  if(!confirm('حذف المنشور نهائيًا؟')) return;
+  await api('api/posts?id='+cur.id,{method:'DELETE'});
+  $('#editor').classList.add('hide'); loadList();
+};
+$('#btnRevert').onclick=async()=>{
+  if(!cur||!cur.id) return;
+  if(!confirm('رجوع المنشور للنص الأصلي المنشور من القناة؟')) return;
+  const r=await api('api/post?id='+cur.id); const p=r.row||{};
+  if(!p.orig_body && !p.orig_title){ $('#editMsg').textContent='لا توجد نسخة أصلية محفوظة'; return; }
+  await api('api/posts',{method:'PUT',body:JSON.stringify({id:cur.id,title:p.orig_title,body:p.orig_body,tid:p.tid,sid:p.sid,hidden:0})});
+  $('#eTitle').value=p.orig_title; $('#eBody').value=p.orig_body; $('#eHidden').checked=false;
+  $('#editMsg').textContent='تم الرجوع للأصل'; loadList();
+};
+function renderSections(){
+  $('#secList').innerHTML=SECTIONS.map(s=>`<div class="row" data-id="${s.id}"><span class="id">${s.id}</span><span class="t">${s.name}</span><span class="badge">تعديل</span></div>`).join('');
+  $('#secList').querySelectorAll('.row').forEach(el=>el.onclick=async()=>{
+    const id=+el.dataset.id; const s=SECTIONS.find(x=>x.id===id);
+    const name=prompt('اسم القسم',s.name); if(name===null) return;
+    await api('api/sections',{method:'POST',body:JSON.stringify({id,name,sort:s.sort})});
+    await loadMeta(); renderSections();
+  });
+}
+$('#btnAddSec').onclick=async()=>{
+  const name=$('#secName').value.trim(); if(!name) return;
+  await api('api/sections',{method:'POST',body:JSON.stringify({name,sort:99})});
+  $('#secName').value=''; await loadMeta(); renderSections();
+};
+function renderTopics(){
+  $('#topList').innerHTML=TOPICS.map(t=>`<div class="row" data-id="${t.id}"><span class="id">${t.id}</span><span class="t">${t.name} — ${(SECTIONS.find(s=>s.id===t.sid)||{}).name||''}</span><span class="badge">تعديل</span></div>`).join('');
+  $('#topList').querySelectorAll('.row').forEach(el=>el.onclick=async()=>{
+    const id=+el.dataset.id; const t=TOPICS.find(x=>x.id===id);
+    const name=prompt('اسم الموضوع',t.name); if(name===null) return;
+    await api('api/topics',{method:'POST',body:JSON.stringify({id,name,sid:t.sid,sort:t.sort})});
+    await loadMeta(); renderTopics();
+  });
+}
+$('#btnAddTop').onclick=async()=>{
+  const name=$('#topName').value.trim(); if(!name) return;
+  await api('api/topics',{method:'POST',body:JSON.stringify({name,sid:+$('#topSec').value||0,sort:99})});
+  $('#topName').value=''; await loadMeta(); renderTopics();
+};
+$('#btnSeed').onclick=async()=>{
+  $('#seedMsg').textContent='جارٍ التهيئة…';
+  const r=await api('api/seed',{method:'POST'}).catch(e=>({ok:false}));
+  $('#seedMsg').textContent=r.ok?`تم: ${r.posts} منشورًا في القاعدة`:'تعذّرت التهيئة';
+};
+(async()=>{ const m=await api('api/me').catch(()=>({admin:false})); if(m.admin) showPanel(); else showLogin(); })();
+</script>
+</body></html>
