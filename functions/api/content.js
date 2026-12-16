@@ -8,5 +8,5 @@ export async function onRequestGet({env}){
   const edited=(await db.prepare('SELECT id,title,body FROM posts WHERE updated_at IS NOT NULL').all()).results||[];
   const edits={};
   for(const e of edited) edits[e.id]={title:e.title,body:e.body};
-  return json({sections,topics,posts,edits},{200,headers:{'Cache-Control':'public, max-age=60'}});
+  return json({sections,topics,posts,edits},200,{'Cache-Control':'public, max-age=60'});
 }
