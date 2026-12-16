@@ -12,6 +12,12 @@
       store(j); apply(j);
     }).catch(function(){});
   });
+  function setLabel(a,name){
+    var c=a.querySelector('.c');
+    if(!c){ a.textContent=name; return; }
+    for(var i=0;i<a.childNodes.length;i++){ if(a.childNodes[i].nodeType===3){ a.childNodes[i].nodeValue=name+' '; return; } }
+    a.insertBefore(document.createTextNode(name+' '),a.firstChild);
+  }
   function apply(d){
     var secs={},tops={},posts={},edits=d.edits||{};
     (d.sections||[]).forEach(function(s){ secs[s.id]=s; });
@@ -20,11 +26,11 @@
     // renames
     document.querySelectorAll('a[href*="sections/"]').forEach(function(a){
       var m=a.getAttribute('href').match(/sections\/(\d+)\.html/); if(!m) return;
-      var s=secs[m[1]]; if(s&&s.name) a.textContent=s.name;
+      var s=secs[m[1]]; if(s&&s.name) setLabel(a,s.name);
     });
     document.querySelectorAll('a[href*="topics/"]').forEach(function(a){
       var m=a.getAttribute('href').match(/topics\/(\d+)\.html/); if(!m) return;
-      var t=tops[m[1]]; if(t&&t.name) a.textContent=t.name;
+      var t=tops[m[1]]; if(t&&t.name) setLabel(a,t.name);
     });
     // hidden / deleted posts in lists
     document.querySelectorAll('a[href*="posts/"]').forEach(function(a){
