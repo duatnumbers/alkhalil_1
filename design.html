@@ -51,7 +51,7 @@ body{background:var(--bg)}
         <div><label>لون النص</label><input id="fg" type="color" value="#ffffff"></div>
         <div><label>لون الخلفية</label><input id="bgc" type="color" value="#0f5c4d"></div>
       </div>
-      <label>قوة ظل النص</label><input id="shadow" type="range" min="0" max="100" value="55">
+      <label>قوة ظل النص</label><input id="shadow" type="range" min="0" max="100" value="38">
       <label>سماكة البرواز</label><input id="frame" type="range" min="0" max="100" value="35">
       <label>خلفية طبيعية (Pexels — طبيعة فقط)</label>
       <div class="chips" id="bgs"></div>
@@ -127,7 +127,8 @@ function draw(){
   while(lines.length>maxLines && fs>22){fs-=2;ctx.font=fs+'px "'+font+'", serif';lines=wrap(body||title,maxW);}
   const lh=fs*1.65;
   let y=H/2-((lines.length-1)*lh)/2;
-  const dupTitle=body.replace(/\s+/g,' ').trim().startsWith(title.replace(/\s+/g,' ').trim().slice(0,20));
+  const nb=body.replace(/\s+/g,' ').trim(), nt=title.replace(/\s+/g,' ').trim();
+  const dupTitle=nb.startsWith(nt.slice(0,20))||nt.startsWith(nb.slice(0,20))||nb.includes(nt.slice(0,30));
   if(title && body && !dupTitle){
     ctx.font=Math.round(fs*0.72)+'px "'+font+'", serif';
     const tl=wrap(title,maxW)[0];
@@ -143,7 +144,7 @@ function draw(){
   $('#status').textContent=W+'×'+H+' بكسل';
 }
 function shadowText(v){
-  const s=+$('#shadow').value;ctx.shadowColor='rgba(0,0,0,'+(0.35+s/130)+')';ctx.shadowBlur=s*0.35;ctx.shadowOffsetX=0;ctx.shadowOffsetY=s*0.06;
+  const s=+$('#shadow').value;ctx.shadowColor='rgba(0,0,0,'+(0.30+s/150)+')';ctx.shadowBlur=s*0.18;ctx.shadowOffsetX=0;ctx.shadowOffsetY=s*0.05;
 }
 function shade(hex,amt){
   const n=parseInt(hex.slice(1),16);let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;
