@@ -498,7 +498,7 @@ function initInstall(){
 }
 /* pwa */
 function initPWA(){
-  if('serviceWorker' in navigator){ navigator.serviceWorker.register(window.SITE_BASE+'sw.js',{scope:window.SITE_BASE}).catch(()=>{}); }
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register(window.SITE_BASE+'sw.js',{scope:window.SITE_BASE,updateViaCache:'none'}).catch(()=>{}); }
   let deferred=null; const btn=$('#btnInstall');
   window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; if(btn){ btn.style.display='inline-flex'; } });
   btn?.addEventListener('click',async()=>{ if(!deferred){ toast('لتثبيت التطبيق: من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية»'); return; } deferred.prompt(); await deferred.userChoice; deferred=null; btn.style.display='none'; });
