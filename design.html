@@ -127,7 +127,8 @@ function draw(){
   while(lines.length>maxLines && fs>22){fs-=2;ctx.font=fs+'px "'+font+'", serif';lines=wrap(body||title,maxW);}
   const lh=fs*1.65;
   let y=H/2-((lines.length-1)*lh)/2;
-  if(title && body && title!==body){
+  const dupTitle=body.replace(/\s+/g,' ').trim().startsWith(title.replace(/\s+/g,' ').trim().slice(0,20));
+  if(title && body && !dupTitle){
     ctx.font=Math.round(fs*0.72)+'px "'+font+'", serif';
     const tl=wrap(title,maxW)[0];
     ctx.textAlign='center';ctx.textBaseline='middle';
@@ -156,7 +157,7 @@ async function load(){
     const r=await fetch('posts/'+id+'.html');const t=await r.text();
     const doc=new DOMParser().parseFromString(t,'text/html');
     title=(doc.querySelector('article h1')||{}).textContent||'';
-    const blk=[...doc.querySelectorAll('.abody p, .abody h3')].map(e=>e.textContent.trim()).filter(Boolean);
+    const blk=[...doc.querySelectorAll('.abody p, .abody h3')].filter(e=>!e.classList.contains('dup')).map(e=>e.textContent.trim()).filter(Boolean);
     body=blk.join('\n');
   }catch(e){body='تعذر تحميل نص المنشور.';}
 }
