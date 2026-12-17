@@ -232,5 +232,8 @@ img,svg,video,table,pre{max-width:100%}
   .toolbar .sep{display:none}
 }
 .abody .dup{display:none}
-.brand .bshort{display:none}
-@media(max-width:720px){.brand .bname{display:none}.brand .bshort{display:inline}}
+@media(max-width:720px){
+.brand{font-size:13px;overflow:visible;flex:1 1 auto}
+.brand span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+.brand .logo{width:30px;height:30px}
+}
